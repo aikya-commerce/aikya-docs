@@ -38,7 +38,7 @@ Do not commit real credentials or exported environments containing secrets.
 
 ## Verification checklist
 
-- Confirm PostgreSQL contains a BCrypt hash, not the submitted password.
+- Confirm MySQL contains a BCrypt hash, not the submitted password.
 - Confirm Redis contains a session key with TTL and token hash, not raw refresh token.
 - Confirm TTL decreases and expires.
 - Confirm successful refresh rotates the token hash.
@@ -47,4 +47,4 @@ Do not commit real credentials or exported environments containing secrets.
 - Confirm a CUSTOMER cannot access ADMIN-only operations.
 - Confirm API Gateway and downstream service authorization boundaries both work.
 
-Record actual request/response status, timestamp, and observed Redis/PostgreSQL state as tests are executed. Do not mark a scenario passed until it has been run.
+Record actual request/response status, timestamp, and observed Redis/MySQL state as tests are executed. Do not mark a scenario passed until it has been run.
