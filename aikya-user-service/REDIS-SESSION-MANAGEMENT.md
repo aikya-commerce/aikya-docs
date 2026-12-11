@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Redis stores short-lived authentication session state and refresh-token lifecycle data. PostgreSQL remains the durable source of truth for user credentials and roles.
+Redis stores short-lived authentication session state and refresh-token lifecycle data. MySQL remains the durable source of truth for user credentials and roles.
 
 ## Key design
 
@@ -26,7 +26,7 @@ Set Redis TTL to the configured refresh-session lifetime. Example: 604800 second
 
 ## Login
 
-1. Verify user credentials against PostgreSQL.
+1. Verify user credentials against MySQL.
 2. Generate a high-entropy opaque refresh token.
 3. Hash the token using a one-way cryptographic hash/HMAC design.
 4. Store the hash and session metadata in Redis with an expiry.
