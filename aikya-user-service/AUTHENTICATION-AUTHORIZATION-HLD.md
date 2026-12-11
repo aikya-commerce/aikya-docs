@@ -20,7 +20,7 @@ Provide centralized identity operations for AIKYA:
 | Component | Responsibility | Data ownership |
 |---|---|---|
 | User Service | Registration, credential verification, token issuance/rotation, logout, role administration | User identity and role records |
-| PostgreSQL | Durable user, credential hash and role storage | Authoritative identity data |
+| MySQL | Durable user, credential hash and role storage | Authoritative identity data |
 | Redis | Active refresh-token session state, token hashes and TTL | Ephemeral session lifecycle |
 | API Gateway | Validate access JWT and route requests | No user credential ownership |
 | Business services | Enforce permissions for their own business operations | Their own domain data |
@@ -31,7 +31,7 @@ Redis is not the user database. A shared Redis deployment may be used, but keys 
 
 1. Client sends email and password to `POST /api/v1/auth/login`.
 2. Gateway routes this public endpoint to User Service without requiring an access token.
-3. User Service loads the user and stored BCrypt hash from PostgreSQL.
+3. User Service loads the user and stored BCrypt hash from MySQL.
 4. User Service verifies the password and checks account status.
 5. User Service creates a short-lived signed JWT access token and a cryptographically random opaque refresh token.
 6. User Service stores only a hash of the refresh token with session metadata in Redis and sets a TTL.
@@ -65,7 +65,7 @@ Use least privilege. Registration must never allow a client to self-assign `ADMI
 
 ## 7. Failure and security considerations
 
-- PostgreSQL is the durable source of truth for users and roles.
+- MySQL is the durable source of truth for users and roles.
 - Redis unavailability must fail refresh/logout safely; never silently accept an unverified refresh token.
 - Use TLS in deployed environments.
 - Keep signing keys and database/Redis credentials out of source control.
