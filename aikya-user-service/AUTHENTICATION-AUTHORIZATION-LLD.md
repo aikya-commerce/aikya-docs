@@ -31,18 +31,18 @@ com.aikya.userservice
     └── ApiExceptionHandler
 ```
 
-## 2. PostgreSQL model
+## 2. MySQL model
 
 ### users
 
 | Column | Type | Notes |
 |---|---|---|
-| id | UUID | Primary key |
+| id | CHAR(36) | UUID stored as a string; primary key |
 | email | VARCHAR(320) | Unique, normalized |
 | password_hash | VARCHAR(100) | BCrypt hash only |
 | status | VARCHAR(20) | ACTIVE, LOCKED, DISABLED |
-| created_at | TIMESTAMPTZ | Creation time |
-| updated_at | TIMESTAMPTZ | Last update |
+| created_at | DATETIME(6) | Creation time (UTC) |
+| updated_at | DATETIME(6) | Last update (UTC) |
 
 ### roles and user_roles
 
